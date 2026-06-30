@@ -23,8 +23,8 @@ module Traffic_light_control(clk, rst, car, HG, HY, HR, FG, FR, FY);
                 3'b000: begin // HG (Initial state, Highway Green, Farm Road Red)
                     HG <= 1;    // Highway Green
                     FR <= 1;    // Farm Road Red
-                    if (hg_count < 2) begin
-                        hg_count <= hg_count + 1; // Count up to 3 cycles
+                    if (hg_count < 2'd2) begin
+                        hg_count <= hg_count + 1'b1; // Count up to 3 cycles
                         state <= 3'b000;
                     end else if (car) begin
                         state <= 3'b001; // Transition to HY if car is detected
@@ -43,9 +43,9 @@ module Traffic_light_control(clk, rst, car, HG, HY, HR, FG, FR, FY);
                 3'b010: begin // HR (Highway Red)
                     HY <= 0;    // Highway Yellow off
                     HR <= 1;    // Highway Red on
-                    if (f_count < 2) begin
+                    if (f_count < 2'd2) begin
                         state <= 3'b100; // Transition to FG after 2 cycles of HR
-                        f_count <= f_count + 1;
+                        f_count <= f_count + 1'b1;
                     end else begin
                         state <= 3'b111; // Transition to FR (Farm Road Red)
                     end
