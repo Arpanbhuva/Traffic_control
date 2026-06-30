@@ -4,7 +4,7 @@ module Traffic_light_Control_Testbench();
     wire[2:0] state;
     wire [1:0] f_count;  // Counter for the number of clock cycles for farm road green light
     wire[1:0] hg_count; // Counter for highway green light duration
-EC61 uut(clk, rst, car, HG, HY, HR, FG, FR, FY);
+Traffic_light_control uut(clk, rst, car, HG, HY, HR, FG, FR, FY);
 initial
 begin
 clk = 0;
