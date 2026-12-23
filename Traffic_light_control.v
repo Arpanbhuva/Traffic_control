@@ -21,8 +21,12 @@ module Traffic_light_control(clk, rst, car, HG, HY, HR, FG, FR, FY);
         end else begin
             case(state)
                 3'b000: begin // HG (Initial state, Highway Green, Farm Road Red)
-                    HG <= 1;    // Highway Green
-                    FR <= 1;    // Farm Road Red
+                    HG <= 1;
+                    HY <= 0;
+                    HR <= 0;
+                    FG <= 0;
+                    FY <= 0;
+                    FR <= 1;
                     if (hg_count < 2'd2) begin
                         hg_count <= hg_count + 1'b1; // Count up to 3 cycles
                         state <= 3'b000;
